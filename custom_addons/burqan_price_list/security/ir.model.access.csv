@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_burqan_price_list_salesman,burqan.price.list.salesman,model_burqan_price_list,sales_team.group_sale_salesman,1,1,1,1
+access_burqan_price_list_manager,burqan.price.list.manager,model_burqan_price_list,sales_team.group_sale_manager,1,1,1,1
+access_burqan_price_list_line_salesman,burqan.price.list.line.salesman,model_burqan_price_list_line,sales_team.group_sale_salesman,1,1,1,1
+access_burqan_price_list_line_manager,burqan.price.list.line.manager,model_burqan_price_list_line,sales_team.group_sale_manager,1,1,1,1

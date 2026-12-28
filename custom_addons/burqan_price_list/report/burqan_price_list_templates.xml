@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_price_list">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <div class="article burqan-price-list" t-att-data-oe-model="o._name" t-att-data-oe-id="o.id">
+                    <div class="page">
+                        <style>
+                            .burqan-price-list {
+                                font-family: 'Segoe UI', Tahoma, 'DejaVu Sans', Arial, sans-serif;
+                                color: #333333;
+                                font-size: 12px;
+                                line-height: 1.4;
+                            }
+                            .burqan-price-list table.bpl-layout,
+                            .burqan-price-list table.bpl-meta,
+                            .burqan-price-list table.bpl-lines {
+                                width: 100%;
+                                border-collapse: collapse;
+                            }
+                            .burqan-price-list table.bpl-layout td,
+                            .burqan-price-list table.bpl-meta td {
+                                border: none;
+                                padding: 0;
+                                vertical-align: middle;
+                            }
+                            .burqan-price-list .bpl-logo img {
+                                max-height: 92px;
+                                max-width: 230px;
+                            }
+                            .burqan-price-list .bpl-company {
+                                text-align: right;
+                                color: #3d7eae;
+                            }
+                            .burqan-price-list .bpl-company-name {
+                                font-size: 20px;
+                                font-weight: 700;
+                                line-height: 1.25;
+                                margin-bottom: 4px;
+                            }
+                            .burqan-price-list .bpl-company-sub {
+                                font-size: 14px;
+                                font-weight: 600;
+                                line-height: 1.35;
+                            }
+                            .burqan-price-list .bpl-meta {
+                                margin-top: 28px;
+                                margin-bottom: 10px;
+                            }
+                            .burqan-price-list .bpl-to {
+                                font-size: 13px;
+                                font-weight: 600;
+                                color: #222222;
+                            }
+                            .burqan-price-list .bpl-dates {
+                                text-align: right;
+                                font-size: 12px;
+                                font-weight: 600;
+                                color: #222222;
+                                line-height: 1.55;
+                            }
+                            .burqan-price-list table.bpl-lines {
+                                margin-top: 4px;
+                            }
+                            .burqan-price-list table.bpl-lines th {
+                                background-color: #f3f3f3;
+                                color: #222222;
+                                border: 1px solid #bdbdbd;
+                                padding: 6px 5px;
+                                font-size: 11px;
+                                font-weight: 700;
+                                text-align: center;
+                                text-transform: uppercase;
+                            }
+                            .burqan-price-list table.bpl-lines td {
+                                border: 1px solid #bdbdbd;
+                                padding: 6px 5px;
+                                font-size: 11px;
+                                vertical-align: middle;
+                                text-align: center;
+                            }
+                            .burqan-price-list table.bpl-lines td.bpl-name {
+                                text-align: left;
+                                font-weight: 600;
+                            }
+                            .burqan-price-list table.bpl-lines td.bpl-price {
+                                white-space: nowrap;
+                                font-weight: 600;
+                            }
+                            .burqan-price-list .bpl-notes {
+                                margin-top: 36px;
+                                text-align: right;
+                                direction: rtl;
+                                color: #222222;
+                            }
+                            .burqan-price-list .bpl-notes-title {
+                                font-size: 22px;
+                                font-weight: 700;
+                                margin-bottom: 8px;
+                            }
+                            .burqan-price-list .bpl-notes ul {
+                                margin: 0;
+                                padding: 0 18px 0 0;
+                                list-style: disc;
+                            }
+                            .burqan-price-list .bpl-notes li {
+                                margin-bottom: 4px;
+                                font-size: 12px;
+                                line-height: 1.55;
+                            }
+                        </style>
+
+                        <table class="bpl-layout">
+                            <tr>
+                                <td class="bpl-logo" style="width: 42%;">
+                                    <img t-if="o.company_id.logo"
+                                         t-att-src="image_data_uri(o.company_id.logo)"
+                                         alt="Company Logo"/>
+                                </td>
+                                <td class="bpl-company" style="width: 58%;">
+                                    <div class="bpl-company-name">Ahmad Burqan Food Industries Factory</div>
+                                    <div class="bpl-company-sub">Amman – Jordan</div>
+                                    <div class="bpl-company-sub">Tax ID : 310000661</div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <table class="bpl-meta">
+                            <tr>
+                                <td class="bpl-to" style="width: 50%;">
+                                    To: <span t-esc="o.partner_id.name or ''"/>
+                                </td>
+                                <td class="bpl-dates" style="width: 50%;">
+                                    <div>Price List Date: <span t-esc="o.format_report_date(o.date)"/></div>
+                                    <div>Validity date: <span t-esc="o.format_report_date(o.validity_date)"/></div>
+                                    <div>Currency: <span t-esc="o.get_currency_label()"/></div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <table class="bpl-lines">
+                            <thead>
+                                <tr>
+                                    <th style="width: 26%;">P NAME</th>
+                                    <th style="width: 12%;">ORIGIN</th>
+                                    <th style="width: 10%;">WEIGHT</th>
+                                    <th style="width: 10%;">PACKING</th>
+                                    <th style="width: 14%;">PRICE</th>
+                                    <th style="width: 12%;">REMARKS</th>
+                                    <th style="width: 16%;">BARCODE</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.line_ids" t-as="line">
+                                    <tr>
+                                        <td class="bpl-name">
+                                            <span t-esc="line.product_id.name or ''"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line.origin_id.name or ''"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line.weight or ''"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line.packing or ''"/>
+                                        </td>
+                                        <td class="bpl-price">
+                                            <span t-esc="o.format_report_price(line.price)"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line.remarks or ''"/>
+                                        </td>
+                                        <td>
+                                            <span t-esc="line.barcode or ''"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <div class="bpl-notes" t-if="o.get_report_note_lines()">
+                            <div class="bpl-notes-title">ملاحظات</div>
+                            <ul>
+                                <t t-foreach="o.get_report_note_lines()" t-as="note_line">
+                                    <li><span t-esc="note_line"/></li>
+                                </t>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

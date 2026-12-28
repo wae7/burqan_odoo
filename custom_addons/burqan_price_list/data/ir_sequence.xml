@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_burqan_price_list" model="ir.sequence">
+        <field name="name">Customer Price List</field>
+        <field name="code">burqan.price.list</field>
+        <field name="prefix">PL/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>
