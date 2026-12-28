@@ -94,6 +94,20 @@
                     .burqan-invoice .burqan-dates {
                         margin-bottom: 16px;
                     }
+                    .burqan-invoice .burqan-to-row {
+                        margin: 2px 0 10px;
+                        font-size: 16px;
+                        line-height: 1.4;
+                    }
+                    .burqan-invoice .burqan-to-label {
+                        color: #0072BC;
+                        font-weight: 700;
+                        margin-right: 6px;
+                    }
+                    .burqan-invoice .burqan-to-name {
+                        color: #222222;
+                        font-weight: 700;
+                    }
                     .burqan-invoice table.burqan-lines {
                         width: 100%;
                         border-collapse: collapse;
@@ -187,27 +201,11 @@
                     }
                 </style>
 
-                <!-- Billed To -->
+                <!-- Customer -->
                 <div class="burqan-section">
-                    <div class="burqan-row">
-                        <div class="burqan-col-left">
-                            <span class="burqan-label-strong">Billed To:</span>
-                        </div>
-                        <div class="burqan-col-center"/>
-                        <div class="burqan-col-right burqan-ar">
-                            <span class="burqan-label-strong">السادة:</span>
-                        </div>
-                    </div>
-                    <div class="burqan-row">
-                        <div class="burqan-col-left">
-                            <span class="burqan-label">Customer Name:</span>
-                        </div>
-                        <div class="burqan-col-center">
-                            <span class="burqan-value" t-field="o.partner_id.name"/>
-                        </div>
-                        <div class="burqan-col-right burqan-ar">
-                            <span class="burqan-label">اسم العميل :</span>
-                        </div>
+                    <div class="burqan-to-row">
+                        <span class="burqan-to-label">To:</span>
+                        <span class="burqan-to-name" t-esc="o.partner_id.name or ''" dir="auto"/>
                     </div>
                     <div class="burqan-row">
                         <div class="burqan-col-left">
@@ -265,17 +263,6 @@
                         </div>
                         <div class="burqan-col-right burqan-ar">
                             <span class="burqan-label">تاريخ الفاتورة :</span>
-                        </div>
-                    </div>
-                    <div class="burqan-row" t-if="o.invoice_date_due">
-                        <div class="burqan-col-left">
-                            <span class="burqan-label">Due Date:</span>
-                        </div>
-                        <div class="burqan-col-center">
-                            <span class="burqan-value" t-esc="o.invoice_date_due and o.invoice_date_due.strftime('%d-%m-%Y') or ''"/>
-                        </div>
-                        <div class="burqan-col-right burqan-ar">
-                            <span class="burqan-label">تاريخ الاستحقاق :</span>
                         </div>
                     </div>
                 </div>
@@ -424,9 +411,6 @@
                             <t t-set="qr_code_url" t-value="o._generate_qr_code(silent_errors=True)"/>
                             <img t-if="qr_code_url" t-att-src="qr_code_url"/>
                         </div>
-                    </div>
-                    <div t-if="o.narration" name="comment" class="mb-2">
-                        <span t-field="o.narration"/>
                     </div>
                 </div>
             </div>

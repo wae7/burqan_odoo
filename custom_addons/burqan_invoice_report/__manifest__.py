@@ -1,6 +1,6 @@
 {
     'name': 'Burqan Invoice Report',
-    'version': '18.0.1.0.0',
+    'version': '18.0.1.1.0',
     'category': 'Accounting/Accounting',
     'summary': 'Custom bilingual invoice PDF report for Burqan',
     'description': """
@@ -10,6 +10,7 @@
     'depends': ['account'],
     'data': [
         'views/report_invoice.xml',
+        'views/report_invoice_standard.xml',
     ],
     'assets': {},
     'installable': True,

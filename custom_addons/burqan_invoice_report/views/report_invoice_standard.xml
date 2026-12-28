@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Apply the same customer-invoice PDF clean-up when the standard
+         Odoo invoice document is printed. -->
+    <template id="report_invoice_document_burqan_cleanup"
+              inherit_id="account.report_invoice_document">
+
+        <xpath expr="//div[@name='address_not_same_as_shipping']/t[@t-set='address']" position="replace">
+            <t t-set="address">
+                <t t-if="o.move_type in ('out_invoice', 'out_refund')">
+                    <div class="mb-2">
+                        <strong>To:</strong>
+                        <span t-esc="o.partner_id.name or ''" dir="auto"/>
+                    </div>
+                    <address class="mb-0" t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["address"], "no_marker": True}'/>
+                </t>
+                <t t-else="">
+                    <address class="mb-0" t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                </t>
+                <div t-if="o.partner_id.vat" id="partner_vat_address_not_same_as_shipping">
+                    <t t-if="o.company_id.account_fiscal_country_id.vat_label" t-out="o.company_id.account_fiscal_country_id.vat_label" id="inv_tax_id_label"/>
+                    <t t-else="">Tax ID</t>: <span t-field="o.partner_id.vat"/>
+                </div>
+                <div t-if="o.partner_id.country_code == 'MA' and o.partner_id.company_registry">
+                    ICE: <a t-field="o.partner_id.company_registry"/>
+                </div>
+            </t>
+        </xpath>
+
+        <xpath expr="//div[@name='address_same_as_shipping']/t[@t-set='address']" position="replace">
+            <t t-set="address">
+                <t t-if="o.move_type in ('out_invoice', 'out_refund')">
+                    <div class="mb-2">
+                        <strong>To:</strong>
+                        <span t-esc="o.partner_id.name or ''" dir="auto"/>
+                    </div>
+                    <address class="mb-0" t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["address"], "no_marker": True}'/>
+                </t>
+                <t t-else="">
+                    <address class="mb-0" t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                </t>
+                <div t-if="o.partner_id.vat" id="partner_vat_address_same_as_shipping">
+                    <t t-if="o.company_id.account_fiscal_country_id.vat_label" t-out="o.company_id.account_fiscal_country_id.vat_label" id="inv_tax_id_label"/>
+                    <t t-else="">Tax ID</t>: <span t-field="o.partner_id.vat"/>
+                </div>
+                <div t-if="o.partner_id.country_code == 'MA' and o.partner_id.company_registry">
+                    ICE: <a t-field="o.partner_id.company_registry"/>
+                </div>
+            </t>
+        </xpath>
+
+        <xpath expr="//div[@name='no_shipping']/t[@t-set='address']" position="replace">
+            <t t-set="address">
+                <t t-if="o.move_type in ('out_invoice', 'out_refund')">
+                    <div class="mb-2">
+                        <strong>To:</strong>
+                        <span t-esc="o.partner_id.name or ''" dir="auto"/>
+                    </div>
+                    <address class="mb-0" t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["address"], "no_marker": True}'/>
+                </t>
+                <t t-else="">
+                    <address class="mb-0" t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                </t>
+                <div t-if="o.partner_id.vat" id="partner_vat_no_shipping">
+                    <t t-if="o.company_id.account_fiscal_country_id.vat_label" t-out="o.company_id.account_fiscal_country_id.vat_label" id="inv_tax_id_label"/>
+                    <t t-else="">Tax ID</t>: <span t-field="o.partner_id.vat"/>
+                </div>
+                <div t-if="o.partner_id.country_code == 'MA' and o.partner_id.company_registry">
+                    ICE: <a t-field="o.partner_id.company_registry"/>
+                </div>
+            </t>
+        </xpath>
+
+        <xpath expr="//div[@name='due_date']" position="attributes">
+            <attribute name="t-if">o.invoice_date_due and o.move_type not in ('out_invoice', 'out_refund') and o.state == 'posted'</attribute>
+        </xpath>
+        <xpath expr="//div[@name='origin']" position="attributes">
+            <attribute name="t-if">o.invoice_origin and o.move_type not in ('out_invoice', 'out_refund')</attribute>
+        </xpath>
+        <xpath expr="//div[@name='reference']" position="attributes">
+            <attribute name="t-if">o.ref and o.move_type not in ('out_invoice', 'out_refund')</attribute>
+        </xpath>
+        <xpath expr="//div[@name='comment']" position="attributes">
+            <attribute name="t-if">o.move_type not in ('out_invoice', 'out_refund') and not is_html_empty(o.narration)</attribute>
+        </xpath>
+    </template>
+</odoo>
