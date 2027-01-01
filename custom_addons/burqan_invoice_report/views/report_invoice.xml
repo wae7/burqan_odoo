@@ -199,6 +199,15 @@
                     .burqan-invoice .burqan-footer-block .burqan-row {
                         margin-bottom: 8px;
                     }
+                    .burqan-invoice .burqan-invoice-type-label {
+                        text-align: center;
+                        font-size: 21px;
+                        font-weight: bold;
+                        direction: rtl;
+                        margin-top: 8px;
+                        margin-bottom: 8px;
+                        color: #222222;
+                    }
                 </style>
 
                 <!-- Customer -->
@@ -411,6 +420,15 @@
                             <t t-set="qr_code_url" t-value="o._generate_qr_code(silent_errors=True)"/>
                             <img t-if="qr_code_url" t-att-src="qr_code_url"/>
                         </div>
+                    </div>
+                    <div t-if="o.l10n_jo_edi_qr" name="jofotara_qr_code" class="mb-2 avoid-page-break-inside" style="text-align:center;">
+                        <strong>JoFotara QR Code</strong>
+                        <img t-att-src="o._l10n_jo_qr_code_src()" style="display:block; margin: 4px auto 0;"/>
+                    </div>
+                    <div t-if="o.get_burqan_invoice_type_label()"
+                         name="burqan_invoice_type_label"
+                         class="burqan-invoice-type-label">
+                        <span t-esc="o.get_burqan_invoice_type_label()"/>
                     </div>
                 </div>
             </div>

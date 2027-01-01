@@ -83,5 +83,12 @@
         <xpath expr="//div[@name='comment']" position="attributes">
             <attribute name="t-if">o.move_type not in ('out_invoice', 'out_refund') and not is_html_empty(o.narration)</attribute>
         </xpath>
+        <xpath expr="//div[@id='qrcode']" position="after">
+            <div t-if="o.move_type in ('out_invoice', 'out_refund') and o.get_burqan_invoice_type_label()"
+                 name="burqan_invoice_type_label"
+                 style="text-align:center; font-size:21px; font-weight:bold; direction:rtl; margin-top:8px; margin-bottom:8px;">
+                <span t-esc="o.get_burqan_invoice_type_label()"/>
+            </div>
+        </xpath>
     </template>
 </odoo>
